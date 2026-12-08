@@ -119,7 +119,7 @@
             </button>
         </div>
 
-        <form action="{{ route('reply.store', $forum->id) }}" method="POST">
+        <form action="{{ route('reply.store', $forum->id) }}" method="POST" data-name="{{ $forum->user->name ?? 'Pelanggan' }}">
             @csrf
             <div class="p-5 space-y-4 text-xs">
                 <div>
@@ -129,9 +129,19 @@
                     </p>
                 </div>
 
+                <div class="bg-green-50 border border-green-200 rounded p-3">
+                    <label class="block font-bold text-green-800 mb-1">
+                        <i class="fa-brands fa-whatsapp text-green-600 text-sm"></i> Nomor WhatsApp yang bisa dihubungi:
+                    </label>
+                    <input type="tel" id="waNumber{{ $forum->id }}" required oninput="isiTemplate({{ $forum->id }})"
+                           class="w-full border border-green-300 rounded p-2 focus:outline-none focus:ring-1 focus:ring-green-600 text-xs bg-white"
+                           placeholder="Ketik nomor di sini, contoh 081234567890">
+                    <p class="text-[10px] text-gray-500 mt-1">Cukup ketik nomor, kalimat balasan di bawah akan terisi otomatis.</p>
+                </div>
+
                 <div>
                     <label class="block font-bold text-gray-700 mb-1">Tulis Balasan / Solusi Servis:</label>
-                    <textarea name="reply" rows="4" required class="w-full border border-gray-300 rounded p-2.5 focus:outline-none focus:ring-1 focus:ring-red-600 text-xs" placeholder="Ketik solusi atau arahan servis untuk pelanggan di sini..."></textarea>
+                    <textarea name="reply" rows="4" required class="w-full border border-gray-300 rounded p-2.5 focus:outline-none focus:ring-1 focus:ring-red-600 text-xs" placeholder="Ketik solusi atau arahan servis untuk pelanggan di sini...">Halo Kak {{ $forum->user->name ?? 'Pelanggan' }}, terima kasih telah bertanya. Untuk penanganan lebih lanjut, silakan hubungi tim servis PT Sun Star Prima Motor melalui WhatsApp di nomor berikut: [ketik nomor di atas]. Terima kasih.</textarea>
                 </div>
             </div>
 
@@ -140,7 +150,7 @@
                     Batal
                 </button>
                 <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-1.5 rounded text-xs transition">
-                    Kirim Solusi
+                    Kirim Balasan
                 </button>
             </div>
         </form>
@@ -206,6 +216,17 @@
 
     function closeReplyModal(id) {
         document.getElementById('replyModal' + id).classList.add('hidden');
+    }
+
+    // Isi kalimat balasan otomatis begitu admin mengetik nomor WhatsApp
+    function isiTemplate(id) {
+        var input  = document.getElementById('waNumber' + id);
+        var form   = input.closest('form');
+        var nomor  = input.value.trim() || '[ketik nomor di atas]';
+        form.querySelector('textarea[name="reply"]').value =
+            'Halo Kak ' + form.dataset.name + ', terima kasih telah bertanya. '
+            + 'Untuk penanganan lebih lanjut, silakan hubungi tim servis PT Sun Star Prima Motor '
+            + 'melalui WhatsApp di nomor berikut: ' + nomor + '. Terima kasih.';
     }
 
     function openEditModal(id) {
