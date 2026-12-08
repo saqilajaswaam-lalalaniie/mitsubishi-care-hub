@@ -27,37 +27,37 @@
                 <thead>
                     <tr class="bg-gray-100 border-b text-gray-600 text-xs uppercase">
                         <th class="p-3">Pelanggan</th>
-                        <th class="p-3">Kendaraan</th>
+                        <th class="p-3 whitespace-nowrap">Kendaraan</th>
                         <th class="p-3">Rincian Servis</th>
-                        <th class="p-3">Tgl Kedatangan</th>
-                        <th class="p-3">Total Biaya</th>
-                        <th class="p-3 text-center">Status & Ubah</th>
+                        <th class="p-3 whitespace-nowrap">Tgl Kedatangan</th>
+                        <th class="p-3 whitespace-nowrap">Total Biaya</th>
+                        <th class="p-3 text-center whitespace-nowrap">Status & Ubah</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200">
                     @forelse($bookings as $item)
                     <tr class="hover:bg-gray-50">
                         <td class="p-3">
-                            <div class="font-bold text-gray-900">{{ $item->user->name ?? 'User Terhapus' }}</div>
-                            <div class="text-xs text-gray-400">{{ $item->user->email ?? '-' }}</div>
+                            <div class="font-bold text-gray-900 whitespace-nowrap">{{ $item->user->name ?? 'User Terhapus' }}</div>
+                            <div class="text-xs text-gray-400 whitespace-nowrap">{{ $item->user->email ?? '-' }}</div>
                         </td>
-                        <td class="p-3">
+                        <td class="p-3 whitespace-nowrap">
                             <div class="font-bold text-red-600 text-xs">{{ $item->vehicle->tipe_mobil ?? '-' }}</div>
                             <code class="text-[11px] font-mono font-bold bg-gray-100 px-1.5 py-0.5 rounded">{{ $item->vehicle->plat_nomor ?? '-' }}</code>
                         </td>
-                        <td class="p-3 text-xs max-w-xs">
+                        <td class="p-3 text-xs min-w-[200px]">
                             <p class="font-medium text-gray-800">{{ $item->items }}</p>
                             @if($item->notes)
                                 <p class="text-[10px] text-gray-400 italic mt-0.5">Ket: {{ $item->notes }}</p>
                             @endif
                         </td>
-                        <td class="p-3 text-xs font-semibold text-gray-900">
+                        <td class="p-3 text-xs font-semibold text-gray-900 whitespace-nowrap">
                             {{ \Carbon\Carbon::parse($item->booking_date)->format('d/m/Y H:i') }}
                         </td>
-                        <td class="p-3 font-black text-gray-900 text-xs">
+                        <td class="p-3 font-black text-gray-900 text-xs whitespace-nowrap">
                             Rp {{ number_format($item->total_price, 0, ',', '.') }}
                         </td>
-                        <td class="p-3 text-center">
+                        <td class="p-3 text-center whitespace-nowrap">
                             <!-- Form Ubah Status -->
                             <form action="{{ route('admin.bookings.update', $item->id) }}" method="POST" class="flex items-center justify-center gap-1">
                                 @csrf

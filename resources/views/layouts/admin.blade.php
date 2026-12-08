@@ -7,13 +7,13 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-<body class="bg-gray-100 font-sans text-gray-800 antialiased min-h-screen flex flex-col relative">
+<body class="bg-gray-100 font-sans text-gray-800 antialiased min-h-screen flex relative overflow-x-hidden">
 
   <!-- Sidebar Overlay -->
   <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity duration-300"></div>
 
-  <!-- Sidebar -->
-  <aside id="sidebar" class="fixed top-0 left-0 h-full w-64 bg-black text-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out border-r-2 border-red-600 shadow-2xl flex flex-col justify-between">
+  <!-- Sidebar (Default tersembunyi) -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-black text-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out border-r-2 border-red-600 shadow-2xl flex flex-col justify-between">
     <div>
       <!-- Header Sidebar -->
       <div class="p-5 border-b border-gray-800 flex justify-between items-center">
@@ -70,43 +70,53 @@
     </div>
   </aside>
 
-  <!-- Navbar Atas -->
-  <nav class="bg-black text-white border-b-2 border-red-600 px-6 py-3 flex justify-between items-center sticky top-0 z-30 shadow-md">
-    <div class="flex items-center gap-4">
-      <button onclick="toggleSidebar()" class="bg-gray-900 hover:bg-red-600 text-white p-2 rounded-lg transition border border-gray-800 focus:outline-none">
-        <i class="fa-solid fa-bars text-lg"></i>
-      </button>
+  <!-- Wrapper Utama (Background dikembalikan ke bg-gray-100 agar cerah kembali) -->
+  <div id="main-wrapper" class="flex-1 flex flex-col min-h-screen bg-gray-100 transition-all duration-300 ease-in-out">
+    
+    <!-- Navbar Atas -->
+    <nav class="bg-black text-white border-b-2 border-red-600 px-6 py-3 flex justify-between items-center sticky top-0 z-30 shadow-md">
+      <div class="flex items-center gap-4">
+        <button onclick="toggleSidebar()" class="bg-gray-900 hover:bg-red-600 text-white p-2 rounded-lg transition border border-gray-800 focus:outline-none">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+
+        <div class="flex items-center gap-3">
+          <img src="{{ asset('images/lg.png') }}" alt="Logo Mitsubishi" class="h-8 w-auto object-contain">
+          <span class="text-white font-bold tracking-wide text-base sm:text-lg">Sun Star Prima Motor</span>
+          <span class="bg-red-600/20 border border-red-600/40 text-xs text-red-400 px-2.5 py-0.5 rounded-full ml-2 hidden sm:inline-block">Admin Panel</span>
+        </div>
+      </div>
 
       <div class="flex items-center gap-3">
-        <img src="{{ asset('images/lg.png') }}" alt="Logo Mitsubishi" class="h-8 w-auto object-contain">
-        <span class="text-white font-bold tracking-wide text-base sm:text-lg">Sun Star Prima Motor</span>
-        <span class="bg-red-600/20 border border-red-600/40 text-xs text-red-400 px-2.5 py-0.5 rounded-full ml-2 hidden sm:inline-block">Admin Panel</span>
+        <form action="{{ route('logout') }}" method="POST">
+          @csrf
+          <button type="submit" class="bg-red-600 text-white px-4 py-1.5 rounded-full text-xs font-semibold hover:bg-red-700 transition flex items-center gap-1 shadow-sm">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </form>
       </div>
-    </div>
+    </nav>
 
-    <div class="flex items-center gap-3">
-      <form action="{{ route('logout') }}" method="POST">
-        @csrf
-        <button type="submit" class="bg-red-600 text-white px-4 py-1.5 rounded-full text-xs font-semibold hover:bg-red-700 transition flex items-center gap-1 shadow-sm">
-          <i class="fa-solid fa-right-from-bracket"></i> Logout
-        </button>
-      </form>
-    </div>
-  </nav>
+    <!-- Main Content -->
+    <main class="max-w-7xl w-full mx-auto my-6 px-4 sm:px-6 flex-1 text-gray-800">
+      @yield('content')
+    </main>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl w-full mx-auto my-6 p-4 flex-1">
-    @yield('content')
-  </main>
+  </div>
 
   <!-- Script Sidebar Toggle -->
   <script>
     function toggleSidebar() {
       const sidebar = document.getElementById('sidebar');
+      const mainWrapper = document.getElementById('main-wrapper');
       const overlay = document.getElementById('sidebar-overlay');
       
       sidebar.classList.toggle('-translate-x-full');
       overlay.classList.toggle('hidden');
+
+      if (window.innerWidth >= 768) {
+        mainWrapper.classList.toggle('md:ml-64');
+      }
     }
   </script>
 

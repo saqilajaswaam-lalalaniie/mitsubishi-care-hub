@@ -5,14 +5,12 @@
 @section('content')
 <div class="space-y-6">
 
-  
   @if(session('success'))
   <div class="bg-green-100 border border-green-300 text-green-800 p-3.5 rounded-lg text-sm flex items-center gap-2">
     <i class="fa-solid fa-circle-check text-green-600"></i>
     <span>{{ session('success') }}</span>
   </div>
   @endif
-
 
   <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
     <div class="bg-red-600 text-white px-4 py-3 font-bold flex items-center gap-2 text-sm">
@@ -49,11 +47,9 @@
           <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Data
         </button>
       </div>
-
     </form>
   </div>
 
- 
   <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
     <div class="bg-black text-white px-4 py-3 font-bold flex justify-between items-center text-sm">
       <span><i class="fa-solid fa-list mr-1"></i> Daftar Katalog Aktif</span>
@@ -62,35 +58,33 @@
       <table class="w-full text-left border-collapse text-sm">
         <thead>
           <tr class="bg-gray-100 border-b text-gray-600 text-xs uppercase">
-            <th class="p-3">Nama Item</th>
-            <th class="p-3">Kategori</th>
-            <th class="p-3">Harga</th>
-            <th class="p-3">Deskripsi</th>
-            <th class="p-3 text-center">Aksi</th>
+            <th class="p-3 w-1/4">Nama Item</th>
+            <th class="p-3 whitespace-nowrap">Kategori</th>
+            <th class="p-3 whitespace-nowrap">Harga</th>
+            <th class="p-3 w-1/3">Deskripsi</th>
+            <th class="p-3 text-center whitespace-nowrap">Aksi</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-200">
           @forelse($catalogs as $item)
           <tr class="hover:bg-gray-50">
             <td class="p-3 font-semibold text-gray-900">{{ $item->name }}</td>
-            <td class="p-3">
+            <td class="p-3 whitespace-nowrap">
               @if($item->type == 'service')
-                <span class="bg-red-100 text-red-700 text-xs font-bold px-2.5 py-1 rounded-full">Paket Servis</span>
+                <span class="bg-red-100 text-red-700 text-xs font-bold px-2.5 py-1 rounded-full inline-block">Paket Servis</span>
               @else
-                <span class="bg-gray-200 text-gray-800 text-xs font-bold px-2.5 py-1 rounded-full">Sparepart</span>
+                <span class="bg-gray-200 text-gray-800 text-xs font-bold px-2.5 py-1 rounded-full inline-block">Sparepart</span>
               @endif
             </td>
-            <td class="p-3 font-bold text-gray-800">Rp {{ number_format($item->price, 0, ',', '.') }}</td>
+            <td class="p-3 font-bold text-gray-800 whitespace-nowrap">Rp {{ number_format($item->price, 0, ',', '.') }}</td>
             <td class="p-3 text-xs text-gray-500">{{ $item->description ?? '-' }}</td>
-            <td class="p-3 text-center space-x-1">
-              
+            <td class="p-3 text-center whitespace-nowrap space-x-1">
               
               <button onclick="openEditModal({{ $item->id }}, '{{ addslashes($item->name) }}', '{{ $item->type }}', {{ $item->price }}, '{{ addslashes($item->description ?? '') }}')" 
                       class="bg-gray-800 text-white px-2.5 py-1 rounded text-xs hover:bg-black transition">
                 <i class="fa-solid fa-pen-to-square"></i> Edit
               </button>
 
-           
               <form action="{{ route('admin.katalog.destroy', $item->id) }}" method="POST" class="inline" onsubmit="return confirm('Yakin mau hapus item ini?')">
                 @csrf
                 @method('DELETE')
@@ -113,7 +107,7 @@
 
 </div>
 
-<!-- MPOPUP EDIT DATA -->
+<!-- MODAL EDIT DATA -->
 <div id="editModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
   <div class="bg-white rounded-lg border border-gray-200 shadow-xl max-w-lg w-full overflow-hidden">
     <div class="bg-black text-white px-4 py-3 font-bold flex justify-between items-center text-sm">

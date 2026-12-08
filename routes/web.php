@@ -10,17 +10,17 @@ use App\Http\Controllers\DiscussionController;
 use App\Http\Controllers\ReplyController;
 use App\Http\Controllers\AdminForumController;
 
-// 1. Halaman Utama (/) - Logika Auto-Redirect
+// 1. Halaman Utama (/) - Landing Page Simpel atau Auto-Redirect jika sudah login
 Route::get('/', function () {
     if (Auth::check()) {
-        // Kalau sudah login, arahkan ke dashboard sesuai role
+        // Kalau sudah login, arahkan langsung ke dashboard sesuai role
         return Auth::user()->role === 'admin' 
             ? redirect()->route('admin.dashboard') 
             : redirect()->route('user.dashboard');
     }
-    // Kalau belum login, lempar ke halaman login
-    return redirect()->route('login');
-});
+    // Kalau belum login, tampilkan landing page simpel yang ada tombol pop-up login-nya
+    return view('welcome');
+})->name('home');
 
 // 2. Auth Routes (Login, Register, & Logout)
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -88,6 +88,11 @@ Route::middleware(['auth'])->group(function () {
 });
 
 // 8. Route Khusus Admin Moderasi Forum
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.dach')->group(function () {
+    // Bisa disesuaikan dengan prefix admin Anda
+});
+
+// (Lanjutan route admin moderasi forum yang sudah ada sebelumnya)
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/forum', [AdminForumController::class, 'index'])->name('forum.index');
     Route::delete('/forum/{id}', [AdminForumController::class, 'destroy'])->name('forum.destroy');
